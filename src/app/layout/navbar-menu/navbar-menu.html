@@ -1,0 +1,23 @@
+<h2
+      class="text-xl font-semibold px-4 py-2 mb-1"
+      [class.text-center]="collapsed()"
+    >
+      {{ collapsed() ? 'AAS' : 'Adrian Arcos S' }}
+    </h2>
+    <ul class="p-2 flex flex-col w-full gap-2">
+      @for (item of items(); track item.label) {
+        <li>
+          <a
+            class="hover:bg-black/5 w-full p-2 flex items-center gap-2 rounded-md"
+            [routerLink]="item.path"
+            routerLinkActive="!bg-black !text-white"
+            [class.justify-center]="collapsed()"
+          >
+            <mat-icon class="text-[20px]! size-5!">{{ item.icon }}</mat-icon>
+            @if (!collapsed()) {
+              <span>{{ item.label }}</span>
+            }
+          </a>
+        </li>
+      }
+    </ul>
